@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/* ─── Brand tokens ─────────────────────────────────────────────── */
+:root {
+  --crimson:       #ac395f;
+  --crimson-light: #cb7494;
+  --neutral-grey:  #808276;
+  --sage:          #69705c;
+  --bg:            #f4f4f4;
+  --text-dark:     #1a1a1a;
+}
+
+/* ─── Tailwind v4 theme ─────────────────────────────────────────── */
+@theme inline {
+  --color-background:    var(--bg);
+  --color-foreground:    var(--text-dark);
+  --color-crimson:       var(--crimson);
+  --color-crimson-light: var(--crimson-light);
+  --color-neutral-grey:  var(--neutral-grey);
+  --color-sage:          var(--sage);
+  --color-bg:            var(--bg);
+  --color-text-dark:     var(--text-dark);
+
+  --font-sans:    var(--font-dm-sans),    ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant),  Georgia, serif;
+}
+
+/* ─── Base ──────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-dark);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Local font: Abramo Script (logo SVG reference only) ────── */
+@font-face {
+  font-family: "AbramoScript";
+  src: url("/fonts/AbramoScript.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* ─── Hero animations ───────────────────────────────────────────── */
+
+/* Animated warm gradient background */
+@keyframes hero-bg-drift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.hero-bg {
+  background: linear-gradient(
+    135deg,
+    #f4f4f4 0%,
+    #ede0e5 20%,
+    #f0ebe8 40%,
+    #e8eceb 60%,
+    #ede5e9 80%,
+    #f4f4f4 100%
+  );
+  background-size: 300% 300%;
+  animation: hero-bg-drift 14s ease infinite;
+}
+
+/* Floating orbs */
+@keyframes orb-float-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(30px, -20px) scale(1.05); }
+  66%       { transform: translate(-20px, 15px) scale(0.97); }
+}
+@keyframes orb-float-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40%       { transform: translate(-25px, 20px) scale(1.03); }
+  70%       { transform: translate(15px, -10px) scale(0.98); }
+}
+@keyframes orb-float-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%       { transform: translate(20px, 25px) scale(1.04); }
+}
+
+.hero-orb-1 { animation: orb-float-1 18s ease-in-out infinite; }
+.hero-orb-2 { animation: orb-float-2 22s ease-in-out infinite; }
+.hero-orb-3 { animation: orb-float-3 16s ease-in-out infinite; }
+
+/* Fade-up — triggered by React adding .visible class */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-content {
+  opacity: 0;
+}
+.hero-content.visible {
+  animation: fade-up 0.9s ease forwards;
+}
+.hero-content.visible.delay-1 {
+  animation-delay: 0.05s;
+}
+.hero-content.visible.delay-2 {
+  animation-delay: 0.25s;
+}
